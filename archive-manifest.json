@@ -1,0 +1,199 @@
+{
+  "status": "DORMANT",
+  "captured_on": "2026-11-29",
+  "repository": "nageshmadaram/sterling-v2",
+  "main": "c9deda989272198d2e15bbe37545a15c7e1ffec9",
+  "branches": [
+    {
+      "name": "cert/production-readiness-evidence-20261029",
+      "sha": "e35eb40b76df5796e335312e4866a00c0a977db8"
+    },
+    {
+      "name": "main",
+      "sha": "c9deda989272198d2e15bbe37545a15c7e1ffec9"
+    },
+    {
+      "name": "review/gamma-durable-sim-reset-fence-20261110",
+      "sha": "3b682c5554389638ef5644552724f2d4818a543d"
+    },
+    {
+      "name": "review/product-identity-canonical-exit-20261115",
+      "sha": "92ee5c185db1dedcda8cd1f9db3702934a7f932e"
+    },
+    {
+      "name": "review/sim-reset-completion-fence-20261110",
+      "sha": "7f0656d8cf5b2f7bd2aad26b863f569163b8305e"
+    },
+    {
+      "name": "review/v2-reconcile-20261109",
+      "sha": "f41d1f4688ba627a54a9f0d31d5571deccd41d5c"
+    },
+    {
+      "name": "upgrade/broker-contract-guardrails-20261029",
+      "sha": "42b2e867fa237a2e62421abc3a1238f2eededda1"
+    },
+    {
+      "name": "upgrade/broker-read-normalization-20261029",
+      "sha": "89eda42aff0f687ac7cadcdead3cc3d9f598c797"
+    },
+    {
+      "name": "upgrade/evidence-traceability-20261029",
+      "sha": "941df8f7ae222eb53aa46512e6d99ace583df8ba"
+    },
+    {
+      "name": "upgrade/execution-validation-gate-20261029",
+      "sha": "9a43074463731c4bd666f52394f9c1be26dab86e"
+    },
+    {
+      "name": "upgrade/market-data-reliability-20261029",
+      "sha": "f8d91a153be4460504ccc5195a18d48bfde7f570"
+    },
+    {
+      "name": "upgrade/offline-durable-alerts-20261029",
+      "sha": "51888f94c83efc9852394bc702ab6375aa4b28df"
+    },
+    {
+      "name": "upgrade/offline-execution-journal-20261029",
+      "sha": "414b71c1abe902091ed03335e540c64eb628495e"
+    },
+    {
+      "name": "upgrade/offline-final-certification-20261029",
+      "sha": "faf32bac4ae4f6ed7aca55781562cd41d66b311b"
+    },
+    {
+      "name": "upgrade/offline-operator-evidence-ui-20261029",
+      "sha": "c96afc7d405f0fd3db2a45e0b66a45db871008ac"
+    },
+    {
+      "name": "upgrade/offline-performance-analytics-20261029",
+      "sha": "e75a1edac1d47dc02dd08fa347fb524db62b406a"
+    },
+    {
+      "name": "upgrade/offline-production-security-20261029",
+      "sha": "0a7c4e3cfeba0db4421b591d7a99a3db7424fff9"
+    },
+    {
+      "name": "upgrade/offline-scheduler-backlog-20261029",
+      "sha": "b45f4ba09369f78fbf43202e7188a4b5b0393530"
+    },
+    {
+      "name": "upgrade/openalgo-offline-authoring-contracts-20261101",
+      "sha": "034b5c0980707edf6d03198389b615d5677c80f4"
+    },
+    {
+      "name": "upgrade/openalgo-shared-tool-read-registry-20261101",
+      "sha": "bdc7a6974138842dc3fb3493f761ba0a6714cfdd"
+    },
+    {
+      "name": "upgrade/product-integrity-hardening-20261030",
+      "sha": "725f7ebbfd0ee7e5b52174375525a759e5696e23"
+    },
+    {
+      "name": "upgrade/strategy-registry-safety-20261029",
+      "sha": "061172af4ca88ae979a402b2ff437bb8ec413e28"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 66,
+      "title": "Integrated validation — canonical exit identity, hermetic E2E, gateway and Telegram isolation",
+      "head": "review/product-identity-canonical-exit-20261115",
+      "head_sha": "92ee5c185db1dedcda8cd1f9db3702934a7f932e",
+      "base": "review/sim-reset-completion-fence-20261110",
+      "base_sha": "7f0656d8cf5b2f7bd2aad26b863f569163b8305e",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/66"
+    },
+    {
+      "number": 57,
+      "title": "Simulation reset and recovery — transaction fences, raw SQL guards and checkpoint integrity",
+      "head": "review/sim-reset-completion-fence-20261110",
+      "head_sha": "7f0656d8cf5b2f7bd2aad26b863f569163b8305e",
+      "base": "review/gamma-durable-sim-reset-fence-20261110",
+      "base_sha": "3b682c5554389638ef5644552724f2d4818a543d",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/57"
+    },
+    {
+      "number": 51,
+      "title": "Gamma execution safety — canonical SELL, tranche identity, broker evidence and immutable child journal",
+      "head": "review/gamma-durable-sim-reset-fence-20261110",
+      "head_sha": "3b682c5554389638ef5644552724f2d4818a543d",
+      "base": "upgrade/product-integrity-hardening-20261030",
+      "base_sha": "725f7ebbfd0ee7e5b52174375525a759e5696e23",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/51"
+    },
+    {
+      "number": 31,
+      "title": "Platform governance — fail-closed OpenAlgo, Gamma UI and passive contracts",
+      "head": "review/v2-reconcile-20261109",
+      "head_sha": "f41d1f4688ba627a54a9f0d31d5571deccd41d5c",
+      "base": "upgrade/product-integrity-hardening-20261030",
+      "base_sha": "725f7ebbfd0ee7e5b52174375525a759e5696e23",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/31"
+    },
+    {
+      "number": 22,
+      "title": "OpenAlgo platform — normalized reads and offline authoring contracts",
+      "head": "upgrade/openalgo-offline-authoring-contracts-20261101",
+      "head_sha": "034b5c0980707edf6d03198389b615d5677c80f4",
+      "base": "upgrade/openalgo-shared-tool-read-registry-20261101",
+      "base_sha": "bdc7a6974138842dc3fb3493f761ba0a6714cfdd",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/22"
+    },
+    {
+      "number": 15,
+      "title": "fix: Sterling V2 controlled execution, role, mobile and recovery hardening (draft)",
+      "head": "upgrade/product-integrity-hardening-20261030",
+      "head_sha": "725f7ebbfd0ee7e5b52174375525a759e5696e23",
+      "base": "main",
+      "base_sha": "244f55ee3ccf162f1c129837627fd50392db6cc1",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/15"
+    },
+    {
+      "number": 14,
+      "title": "certification: independent production-readiness evidence intake (12 BLOCKED, NO-GO)",
+      "head": "cert/production-readiness-evidence-20261029",
+      "head_sha": "e35eb40b76df5796e335312e4866a00c0a977db8",
+      "base": "main",
+      "base_sha": "939e611ecec4ba7663b6df846b66ec984bfca932",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/14"
+    },
+    {
+      "number": 13,
+      "title": "Offline operational assurance — alerts, security and certification",
+      "head": "upgrade/offline-final-certification-20261029",
+      "head_sha": "faf32bac4ae4f6ed7aca55781562cd41d66b311b",
+      "base": "upgrade/offline-operator-evidence-ui-20261029",
+      "base_sha": "c96afc7d405f0fd3db2a45e0b66a45db871008ac",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/13"
+    },
+    {
+      "number": 10,
+      "title": "Offline strategy execution — gates, scheduler, journal and performance UI",
+      "head": "upgrade/offline-operator-evidence-ui-20261029",
+      "head_sha": "c96afc7d405f0fd3db2a45e0b66a45db871008ac",
+      "base": "upgrade/market-data-reliability-20261029",
+      "base_sha": "f8d91a153be4460504ccc5195a18d48bfde7f570",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/10"
+    },
+    {
+      "number": 5,
+      "title": "OpenAlgo foundation — strategy registry, broker contracts and market data",
+      "head": "upgrade/market-data-reliability-20261029",
+      "head_sha": "f8d91a153be4460504ccc5195a18d48bfde7f570",
+      "base": "main",
+      "base_sha": "c9deda989272198d2e15bbe37545a15c7e1ffec9",
+      "draft": true,
+      "url": "https://github.com/nageshmadaram/sterling-v2/pull/5"
+    }
+  ],
+  "note": "Archive commit preserves all listed source tips as direct parents (or their ancestors); no implementation merge. Original branches retained. Restore a specific tip, not the manifest-only tree."
+}

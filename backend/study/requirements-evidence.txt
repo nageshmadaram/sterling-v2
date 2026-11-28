@@ -1,3 +1,0 @@
-# Standalone evidence collection uses the audited API HTTP/WebSocket transport.
-# No legacy Kite SDK, Autobahn or Twisted dependency is required.
--r ../requirements.lock.txt
