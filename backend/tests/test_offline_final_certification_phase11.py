@@ -214,3 +214,64 @@ def test_phase11_http_write_surface_is_only_alert_metadata_and_mfa(lab):
                     assert len(decorator.args) >= 1 and isinstance(decorator.args[0], ast.Constant)
                     observed_writes.add((action.attr, decorator.args[0].value))
         assert observed_writes == expected_writes, (filename, observed_writes)
+
+def _phase11_source_gate():
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "scripts" / "validate_phase11_no_go.py"
+    spec = importlib.util.spec_from_file_location("phase11_source_gate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_phase11_only_exact_reviewed_main_advancement_is_accepted(monkeypatch):
+    gate = _phase11_source_gate()
+    def fake_git(*args):
+        if args[0] == "merge-base":
+            return gate.FROZEN_MAIN
+        if args[0] == "diff":
+            return "\n".join(sorted(gate.REVIEWED_MAIN_ADDITIONS))
+        raise AssertionError(args)
+    monkeypatch.setattr(gate, "git", fake_git)
+    gate.verify_main_boundary(gate.FROZEN_MAIN)
+    gate.verify_main_boundary(gate.REVIEWED_MAIN)
+    with pytest.raises(RuntimeError, match="beyond reviewed"):
+        gate.verify_main_boundary("f" * 40)
+    monkeypatch.setattr(gate, "git", lambda *args: gate.FROZEN_MAIN if args[0] == "merge-base" else "M\tbackend/app/offline_security_profile.py")
+    with pytest.raises(RuntimeError, match="exact approved"):
+        gate.verify_main_boundary(gate.REVIEWED_MAIN)
+    monkeypatch.setattr(gate, "git", lambda *args: "f" * 40)
+    with pytest.raises(RuntimeError, match="not a descendant"):
+        gate.verify_main_boundary(gate.REVIEWED_MAIN)
+
+
+def test_phase11_only_exact_additive_workflow_migrations_are_accepted(monkeypatch, tmp_path):
+    gate = _phase11_source_gate()
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    originals = {}
+    for path, (legacy, level) in gate.MIGRATED_PUSH_FILTERS.items():
+        original = (f"on:\n  push:\n    branches:\n      - {legacy}\n"
+                    "  workflow_dispatch:\npermissions:\n  contents: read\n"
+                    "jobs:\n  validate:\n    runs-on: ubuntu-latest\n").encode()
+        originals[path] = original
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(gate.expected_migrated_workflow(path, original))
+    monkeypatch.setattr(gate.subprocess, "check_output",
+                        lambda args, **kwargs: originals[args[-1].split(":", 1)[1]])
+    paths = set(originals)
+    gate.verify_trigger_migrations(paths)
+    with pytest.raises(RuntimeError, match="incomplete"):
+        gate.verify_trigger_migrations(paths - {next(iter(paths))})
+    target = tmp_path / next(iter(paths))
+    clean = target.read_bytes()
+    target.write_bytes(clean.replace(b"contents: read", b"contents: write"))
+    with pytest.raises(RuntimeError, match="outside exact reviewed"):
+        gate.verify_trigger_migrations(paths)
+    target.write_bytes(clean.replace(b"    runs-on: ubuntu-latest", b"    runs-on: self-hosted"))
+    with pytest.raises(RuntimeError, match="outside exact reviewed"):
+        gate.verify_trigger_migrations(paths)
+    target.write_bytes(clean + b"\n")
+    with pytest.raises(RuntimeError, match="outside exact reviewed"):
+        gate.verify_trigger_migrations(paths)

@@ -83,3 +83,9 @@ before uploading the result. This document update itself must pass a fresh
 workflow on the final documentation commit before being called fully current.
 
 **No-go is invariant:** no deployment, no merge, no broker order routing or live trading. All operator evidence remains non-authoritative.
+
+## 29 November 2026 — reviewed branch maintenance boundary
+
+The original frozen main remains 939e611ecec4ba7663b6df846b66ec984bfca932. The exact current main c9deda989272198d2e15bbe37545a15c7e1ffec9 was compared against it: five descendant commits add only the five named implementation-specification documents under docs/implementation. No implementation, workflow, configuration or execution-authority changes occur in that main delta. The source gate explicitly pins both commits and verifies that exact path-status delta and ancestry. Unreviewed main movement fails closed.
+
+Nine pre-existing validation workflows now accept the retained Phase 3, 8 and 11 branches as appropriate, preserving all original push filters and jobs. The source gate reconstructs each exact additive trigger change from the frozen Phase 10 blob, rejects any other byte change, and keeps the original Phase 11 artifact requirements. Production deployment, live trading, broker writes, execution and merge authorization remain false. The replacement validation tests must pass; this change does not certify production readiness.
