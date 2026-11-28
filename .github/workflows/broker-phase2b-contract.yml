@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - upgrade/broker-contract-guardrails-20261029
+      - upgrade/market-data-reliability-20261029
+      - upgrade/offline-operator-evidence-ui-20261029
+      - upgrade/offline-final-certification-20261029
   pull_request:
     branches:
       - main
